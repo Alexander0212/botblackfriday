@@ -2,10 +2,9 @@
   "name": "avanti-wheel-bot",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
+    "start": "node index.mjs",
+    "dev": "node --watch index.mjs",
     "set-webhook": "node scripts/set-webhook.js"
   },
   "dependencies": {
