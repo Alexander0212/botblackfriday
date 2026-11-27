@@ -8,6 +8,7 @@
   ],
   "routes": [
     { "src": "/api/telegram", "dest": "/api/telegram.js" },
+    { "src": "/api/notify", "dest": "/api/notify.js" },
     { "src": "/", "dest": "/api/telegram.js" }
   ]
 }

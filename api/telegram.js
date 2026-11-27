@@ -1,8 +1,6 @@
-const { webhookCallback } = require('grammy');
 const { createBot, setupBotExtras } = require('../src/bot.cjs');
 
 let bot;
-let handleUpdate;
 let ready = false;
 
 function getBot() {
@@ -11,7 +9,6 @@ function getBot() {
       throw new Error('BOT_TOKEN is not set in Vercel Environment Variables');
     }
     bot = createBot(process.env.BOT_TOKEN);
-    handleUpdate = webhookCallback(bot, 'http');
   }
   return bot;
 }
@@ -24,6 +21,7 @@ async function ensureReady() {
   ready = true;
 }
 
+/** Vercel already parses JSON body — use handleUpdate, not webhookCallback stream */
 module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
     const hasToken = Boolean(process.env.BOT_TOKEN);
@@ -45,9 +43,12 @@ module.exports = async function handler(req, res) {
 
   try {
     await ensureReady();
-    await handleUpdate(req, res);
+    const update = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    await bot.handleUpdate(update);
+    res.statusCode = 200;
+    res.end('ok');
   } catch (err) {
-    console.error(err);
+    console.error('webhook error', err);
     if (!res.headersSent) {
       res.statusCode = 500;
       res.end(String(err.message || 'error'));
