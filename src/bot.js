@@ -1,12 +1,10 @@
 import { Bot, InlineKeyboard, Keyboard } from 'grammy';
 import { loadSpins, saveSpins, weekKey } from './store.js';
 
-const CHANNEL_URL = process.env.CHANNEL_URL || '';
-const WEBAPP_URL = process.env.WEBAPP_URL || 'https://sparkly-cendol-e14a4e.netlify.app';
-const MANAGER_USERNAME = (process.env.MANAGER_USERNAME || 'avanti_manager').replace(
-  /^@/,
-  '',
-);
+const CHANNEL_URL = 'https://t.me/+ljvvhxwMLuNiZjQy';
+const WEBAPP_URL =
+  process.env.WEBAPP_URL || 'https://sparkly-cendol-e14a4e.netlify.app';
+const MANAGER_USERNAME = 'dora_avanti';
 
 const PRIZES = {
   jackpot: {

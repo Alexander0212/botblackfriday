@@ -1,13 +1,11 @@
 const { Bot, InlineKeyboard, Keyboard } = require('grammy');
 const { loadSpins, saveSpins, weekKey } = require('./store.cjs');
 
-const CHANNEL_URL = process.env.CHANNEL_URL || '';
+/** Hardcoded production links (ignore stale Vercel env) */
+const CHANNEL_URL = 'https://t.me/+ljvvhxwMLuNiZjQy';
 const WEBAPP_URL =
   process.env.WEBAPP_URL || 'https://sparkly-cendol-e14a4e.netlify.app';
-const MANAGER_USERNAME = (process.env.MANAGER_USERNAME || 'dora_avanti').replace(
-  /^@/,
-  '',
-);
+const MANAGER_USERNAME = 'dora_avanti';
 
 const PRIZES = {
   jackpot: {
