@@ -4,7 +4,7 @@ const { loadSpins, saveSpins, weekKey } = require('./store.cjs');
 const CHANNEL_URL = process.env.CHANNEL_URL || '';
 const WEBAPP_URL =
   process.env.WEBAPP_URL || 'https://sparkly-cendol-e14a4e.netlify.app';
-const MANAGER_USERNAME = (process.env.MANAGER_USERNAME || 'avanti_manager').replace(
+const MANAGER_USERNAME = (process.env.MANAGER_USERNAME || 'dora_avanti').replace(
   /^@/,
   '',
 );
@@ -61,8 +61,8 @@ function pickPrize(rows) {
 
 function channelKeyboard() {
   const kb = new InlineKeyboard();
-  if (CHANNEL_URL) kb.url('Перейти в канал', CHANNEL_URL);
-  kb.url('Написати менеджеру', `https://t.me/${MANAGER_USERNAME}`);
+  kb.url(`Написати @${MANAGER_USERNAME}`, `https://t.me/${MANAGER_USERNAME}`);
+  if (CHANNEL_URL) kb.row().url('Закритий канал', CHANNEL_URL);
   return kb;
 }
 
@@ -168,10 +168,13 @@ function createBot(token = process.env.BOT_TOKEN) {
     saveSpins(rows);
 
     await ctx.reply(
-      `Вітаю! Твій приз: ${prize.title}\n${prize.desc}\n\n` +
-        `Щоб його активувати — переходь у закритий канал Чорної п'ятниці AVANTI.\n` +
-        `Протягом доби з тобою особисто зв'яжеться менеджер.\n` +
-        `Приз діє 72 години.`,
+      `🎉 Вітаємо! Колесо зупинилось — і цей приз твій!\n\n` +
+        `${prize.title}\n${prize.desc}\n\n` +
+        `Щоб активувати його:\n` +
+        `1️⃣ Зроби скрін свого призу\n` +
+        `2️⃣ Надішли його нам 👉 @${MANAGER_USERNAME}\n\n` +
+        `Ми активуємо приз і все розкажемо 🖤\n\n` +
+        `⏳ Приз діє 72 години з моменту виграшу. Встигни забрати!`,
       { reply_markup: channelKeyboard() },
     );
   });
