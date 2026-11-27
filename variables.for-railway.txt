@@ -1,0 +1,8 @@
+Скопируй эти Variables в Railway → Service → Variables
+(по одной строке, или Import)
+
+BOT_TOKEN=9090603730:AAGuz326Dh1098Ks78wpPegyHOvSk6owCcs
+CHANNEL_ID=-1005844120385
+CHANNEL_URL=https://t.me/+5q8qT4BZoFI3OTAy
+WEBAPP_URL=https://sparkly-cendol-e14a4e.netlify.app
+MANAGER_USERNAME=avanti_manager
